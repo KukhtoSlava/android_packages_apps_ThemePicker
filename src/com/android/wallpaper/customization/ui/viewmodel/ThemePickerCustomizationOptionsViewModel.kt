@@ -43,7 +43,6 @@ import com.android.wallpaper.picker.customization.ui.viewmodel.CustomizationOpti
 import com.android.wallpaper.picker.customization.ui.viewmodel.CustomizationOptionsViewModelFactory
 import com.android.wallpaper.picker.customization.ui.viewmodel.DefaultCustomizationOptionsViewModel
 import com.android.wallpaper.picker.preview.ui.util.AccessibilityUtil
-import com.android.wallpaper.util.ActivityUtils
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -116,7 +115,8 @@ constructor(
                     isGridCustomizationAvailable = isGridCustomizationAvailable,
                     isIconStyleAvailable = isIconStyleAvailable,
                     isShapeAvailable = isShapeOptionsAvailable,
-                    isColorCustomizationAvailable = !ActivityUtils.isSUWMode(appContext),
+                    // Isoline: the palette is fixed, Monet is off.
+                    isColorCustomizationAvailable = false,
                 )
             }
         } else {
@@ -129,7 +129,8 @@ constructor(
                     isGridCustomizationAvailable = isGridCustomizationAvailable,
                     isIconStyleAvailable = isThemedIconAvailable,
                     isShapeAvailable = isShapeOptionsAvailable,
-                    isColorCustomizationAvailable = !ActivityUtils.isSUWMode(appContext),
+                    // Isoline: the palette is fixed, Monet is off.
+                    isColorCustomizationAvailable = false,
                 )
             }
         }

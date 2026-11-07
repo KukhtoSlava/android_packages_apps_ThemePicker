@@ -172,6 +172,9 @@ constructor(
                                 optionContainer,
                                 false,
                             )
+                            // Isoline: contrast levels come from Monet, which is off. The binder
+                            // still needs the entry, so it is only hidden.
+                            .apply { visibility = View.GONE }
                     )
                     if (
                         customizationOptionsData.isIconStyleAvailable ||
